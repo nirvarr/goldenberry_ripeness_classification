@@ -1,0 +1,28 @@
+# IJCV Reproducibility Checklist
+
+- [ ] **Dataset**
+  - [ ] Source registry and permission logs published.
+  - [ ] Data card included with licensing details.
+  - [ ] Train/val/test splits with hashes released.
+- [ ] **Code**
+  - [ ] Training, evaluation, and deployment scripts open-sourced.
+  - [ ] Environment specification (`pyproject.toml`, lockfile) provided.
+  - [ ] Setup instructions tested on clean machine.
+- [ ] **Models**
+  - [ ] Checkpoints (FP32, INT8) released with metadata.
+  - [ ] TorchScript/ONNX parity tests documented.
+- [ ] **Experiments**
+  - [ ] All reported metrics reproducible via single command.
+  - [ ] Random seeds, hyperparameters, and sweep ranges reported.
+  - [ ] Statistical significance analyses shared.
+- [ ] **Hardware**
+  - [ ] Training hardware (GPU model, VRAM) documented.
+  - [ ] Edge benchmarking devices and OS versions listed.
+- [ ] **Ethics**
+  - [ ] Licensing obligations met and recorded.
+  - [ ] Removal protocol for revoked permissions defined.
+  - [ ] Data privacy statements included.
+- [ ] **Documentation**
+  - [ ] README with quickstart, architecture overview, and Azure deployment guide.
+  - [ ] Manuscript supplementary materials packaged.
+  - [ ] Website demo includes attribution and opt-out policy.

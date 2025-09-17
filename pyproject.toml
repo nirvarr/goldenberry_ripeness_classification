@@ -1,0 +1,79 @@
+[tool.poetry]
+name = "goldenberry"
+version = "0.1.0"
+description = "Edge-ready MobileViT classifier for goldenberry ripeness detection"
+authors = ["Nirvar Roy Vaskar <nirvar@example.com>"]
+readme = "README.md"
+packages = [{include = "goldenberry", from = "src"}]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+numpy = "^1.26"
+pandas = "^2.2"
+scikit-learn = "^1.4"
+scipy = "^1.11"
+torch = "^2.2"
+torchvision = "^0.17"
+pytorch-lightning = "^2.2"
+timm = "^0.9.16"
+albumentations = "^1.4"
+opencv-python = "^4.9"
+Pillow = "^10.2"
+PyYAML = "^6.0"
+rich = "^13.7"
+tqdm = "^4.66"
+requests = "^2.31"
+beautifulsoup4 = "^4.12"
+playwright = {version = "^1.42", optional = true}
+loguru = "^0.7"
+mlflow = "^2.10"
+wandb = "^0.16"
+webdataset = "^0.2.86"
+nox = "^2023.4.22"
+matplotlib = "^3.8"
+seaborn = "^0.13"
+plotly = "^5.18"
+shap = {version = "^0.44", optional = true}
+grad-cam = {version = "^1.5", optional = true}
+onnx = "^1.15"
+onnxruntime = "^1.16"
+
+[tool.poetry.extras]
+full = ["playwright", "shap", "grad-cam"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.1"
+pytest-cov = "^4.1"
+ruff = "^0.2"
+mypy = "^1.8"
+pre-commit = "^3.6"
+types-requests = "^2.31"
+types-Pillow = "^10.2"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+select = ["E", "F", "I", "B", "UP", "N", "S", "C4", "BLE", "DTZ", "TID", "ANN"]
+ignore = ["ANN101", "ANN102"]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+strict_optional = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "--cov=goldenberry --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source = ["goldenberry"]

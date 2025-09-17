@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env/
+.venv/
+venv/
+
+# Package/build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# Data artifacts
+/data/raw/
+/data/interim/
+/data/processed/
+/data/metadata/
+/data/external/
+/cache/
+outputs/
+
+# PyTorch/Lightning
+lightning_logs/
+wandb/
+mlruns/
+checkpoints/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Azure credentials
+.azure/
+*.pem
+*.key
+
+# MacOS
+.DS_Store

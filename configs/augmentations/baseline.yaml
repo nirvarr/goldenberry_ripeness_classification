@@ -1,0 +1,27 @@
+# Placeholder augmentations configuration; will be replaced with empirically tuned policies.
+train:
+  - name: RandomResizedCrop
+    params:
+      size: 256
+      scale: [0.8, 1.0]
+  - name: HorizontalFlip
+    params:
+      p: 0.5
+  - name: ColorJitter
+    params:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.02
+  - name: GaussianBlur
+    params:
+      p: 0.1
+      kernel_size: 3
+
+val:
+  - name: Resize
+    params:
+      size: 288
+  - name: CenterCrop
+    params:
+      size: 256

@@ -1,0 +1,46 @@
+experiment:
+  name: mobilevit_baseline
+  seed: 42
+  output_dir: experiments/runs/mobilevit_baseline
+  tags:
+    - baseline
+    - mobilevit
+
+data:
+  datamodule: goldenberry.datalib.datamodule.GoldenberryDataModule
+  params:
+    train_metadata: data/metadata/train.csv
+    val_metadata: data/metadata/val.csv
+    test_metadata: data/metadata/test.csv
+    image_size: 256
+    batch_size: 64
+    num_workers: 8
+    augmentations: configs/augmentations/baseline.yaml
+
+model:
+  module: goldenberry.models.mobilevit_module.MobileViTModule
+  params:
+    backbone: mobilevit_s
+    num_classes: 2
+    pretrained: true
+    lr: 3e-4
+    weight_decay: 1e-4
+    class_weights: auto
+
+trainer:
+  max_epochs: 50
+  accelerator: auto
+  devices: auto
+  precision: 16
+  gradient_clip_val: 1.0
+  log_every_n_steps: 25
+  callbacks:
+    - goldenberry.utils.callbacks.MetricsCallback
+    - goldenberry.utils.callbacks.CheckpointCallback
+    - goldenberry.utils.callbacks.LearningRateMonitor
+
+logging:
+  tracker: wandb
+  project: goldenberry-mobilevit
+  entity: null
+  offline: false
